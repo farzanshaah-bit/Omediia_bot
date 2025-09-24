@@ -1,0 +1,32 @@
+import os
+from aiogram import Bot, Dispatcher, types
+from aiogram.utils import executor
+
+# گرفتن توکن از متغیر محیطی
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN environment variable is not set")
+
+# ID مدیرها (لیست عدد)
+ADMINS = [@omediia12
+@omediia
+@Mediaproje
+6667030076]  # ← 
+
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher(bot)
+
+@dp.message_handler(commands=['start', 'help'])
+async def send_welcome(message: types.Message):
+    if message.from_user.id in ADMINS:
+        await message.reply("✅ Omedia Bot فعال است و آماده دریافت وظایف است.")
+    else:
+        await message.reply("سلام! این ربات مخصوص تیم Omedia است.")
+
+@dp.message_handler(commands=['ping'])
+async def ping(message: types.Message):
+    if message.from_user.id in ADMINS:
+        await message.reply("🏓 Pong! ربات آنلاین است.")
+
+if name == "main":
+    executor.start_polling(dp, skip_updates=True)
